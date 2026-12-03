@@ -1,0 +1,62 @@
+
+import {
+    Link,
+    useNavigate,
+    useLocation
+} from "react-router-dom";
+
+function Navbar() {
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const token = localStorage.getItem("token");
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        navigate("/login");
+    };
+
+    return (
+        <nav className="navbar">
+
+            <Link to="/" className="brand">
+                CampusMarket
+            </Link>
+
+            <div className="nav-links">
+
+                <Link to="/">Home</Link>
+
+                {token ? (
+                    <>
+                        <Link to="/profile">
+                            My Profile
+                        </Link>
+
+                        <button
+                            className="logout-button"
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <Link to="/login">Login</Link>
+
+                        <Link
+                            to="/register"
+                            className="nav-register"
+                        >
+                            Register
+                        </Link>
+                    </>
+                )}
+
+            </div>
+
+        </nav>
+    );
+}
+
+export default Navbar;

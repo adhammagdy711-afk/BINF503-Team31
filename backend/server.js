@@ -4,6 +4,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const connectDB = require("./db");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
@@ -21,7 +22,10 @@ app.get("/api/health", (req, res) => {
     res.status(200).json({ status: "ok" });
 });
 
-// Start server after connecting to MongoDB
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
+// Start server
 const PORT = process.env.PORT || 3000;
 
 connectDB().then(() => {

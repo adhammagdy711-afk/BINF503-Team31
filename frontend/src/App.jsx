@@ -1,27 +1,53 @@
 
-import './App.css';
+import {
+    BrowserRouter,
+    Routes,
+    Route
+} from "react-router-dom";
+
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Profile from "./pages/Profile";
+
+import "./App.css";
 
 function App() {
-  return (
-    <div className="homepage">
-      <nav>
-        <h2>CampusMarket</h2>
-      </nav>
+    return (
+        <BrowserRouter>
 
-      <main>
-        <h1 id="project-name">CampusMarket</h1>
+            <Navbar />
 
-        <h2>Buy. Sell. Connect.</h2>
+            <Routes>
 
-        <p>
-          Your university marketplace for buying and selling
-          textbooks, electronics, stationery and more.
-        </p>
+                <Route path="/" element={<Home />} />
 
-        <button>Explore Marketplace</button>
-      </main>
-    </div>
-  );
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
+
+                <Route
+                    path="/register"
+                    element={<Register />}
+                />
+
+                <Route
+                    path="/profile"
+                    element={
+                        <ProtectedRoute>
+                            <Profile />
+                        </ProtectedRoute>
+                    }
+                />
+
+            </Routes>
+
+        </BrowserRouter>
+    );
 }
 
 export default App;
