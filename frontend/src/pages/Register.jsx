@@ -43,7 +43,7 @@ function Register() {
             <div className="auth-card">
 
                 <h1>Create an account</h1>
-                <p>Join the CampusMarket community.</p>
+                <p>Join ReWear and give fashion a second life.</p>
 
                 {error && (
                     <div className="error-message">{error}</div>
@@ -80,7 +80,7 @@ function Register() {
                     />
 
                     <button type="submit" disabled={loading}>
-                        {loading ? "Creating account..." : "Register"}
+                        {loading ? "Creating account..." : "Join ReWear"}
                     </button>
 
                 </form>

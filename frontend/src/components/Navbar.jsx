@@ -20,7 +20,7 @@ function Navbar() {
         <nav className="navbar">
 
             <Link to="/" className="brand">
-                CampusMarket
+                ReWear
             </Link>
 
             <div className="nav-links">

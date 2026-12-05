@@ -23,18 +23,22 @@ const register = async (req, res) => {
             });
         }
 
-        if (typeof name !== "string" ||
+        if (
+            typeof name !== "string" ||
             typeof email !== "string" ||
-            typeof password !== "string") {
+            typeof password !== "string"
+        ) {
             return res.status(400).json({
                 message: "Invalid input"
             });
         }
 
-        if (password.length < 6 ||
-            Buffer.byteLength(password, "utf8") > 72) {
+        if (
+            password.length < 6 ||
+            Buffer.byteLength(password, "utf8") > 72
+        ) {
             return res.status(400).json({
-                message: "Password must be at least 6 characters and at most 72 bytes"
+                message: "Invalid password length"
             });
         }
 
@@ -69,6 +73,9 @@ const register = async (req, res) => {
         });
 
     } catch (error) {
+
+        console.error("REGISTRATION ERROR:", error.message);
+
         if (error.code === 11000) {
             return res.status(400).json({
                 message: "Email already registered"
@@ -86,9 +93,12 @@ const login = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        if (typeof email !== "string" ||
+        if (
+            typeof email !== "string" ||
             typeof password !== "string" ||
-            !email || !password) {
+            !email ||
+            !password
+        ) {
             return res.status(400).json({
                 message: "Please enter email and password"
             });
@@ -126,6 +136,9 @@ const login = async (req, res) => {
         });
 
     } catch (error) {
+
+        console.error("LOGIN ERROR:", error.message);
+
         res.status(500).json({
             message: "Login failed"
         });

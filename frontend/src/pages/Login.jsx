@@ -41,7 +41,7 @@ function Login() {
             <div className="auth-card">
 
                 <h1>Welcome back</h1>
-                <p>Login to your CampusMarket account.</p>
+                <p>Welcome back to your sustainable fashion community.</p>
 
                 {error && (
                     <div className="error-message">{error}</div>
@@ -74,8 +74,8 @@ function Login() {
                 </form>
 
                 <p>
-                    Don't have an account?{" "}
-                    <Link to="/register">Register</Link>
+                    New to ReWear?{" "}
+                    <Link to="/register">Create an account</Link>
                 </p>
 
             </div>

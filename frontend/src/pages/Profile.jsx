@@ -43,19 +43,25 @@ function Profile() {
                 </div>
 
                 <h1>Welcome, {user.name}!</h1>
-                <p>You are now part of CampusMarket.</p>
+
+                <p>
+                    Your journey towards more sustainable
+                    fashion starts here.
+                </p>
 
                 <div className="profile-details">
+
                     <label>Full name</label>
                     <p>{user.name}</p>
 
                     <label>Email address</label>
                     <p>{user.email}</p>
 
-                    <label>Member since</label>
+                    <label>ReWear member since</label>
                     <p>
                         {new Date(user.createdAt).toLocaleDateString()}
                     </p>
+
                 </div>
 
             </div>
