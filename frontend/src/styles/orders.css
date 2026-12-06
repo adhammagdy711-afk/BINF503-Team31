@@ -359,3 +359,246 @@
         flex: 1 1 100%;
     }
 }
+
+/* =============================================================
+   Step 6 — Order lists, cards and details
+   ============================================================= */
+
+/* Filter buttons */
+
+.orders-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.orders-filters button {
+    padding: 9px 18px;
+    border: 1px solid #d7ded8;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #253d32;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.orders-filters button:hover {
+    border-color: #83957e;
+}
+
+.orders-filters button.active {
+    background: #253d32;
+    border-color: #253d32;
+    color: #ffffff;
+}
+
+/* Order list and cards */
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.order-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e4e5dc;
+    border-radius: 14px;
+    color: #242824;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.order-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(35, 69, 54, 0.08);
+}
+
+.order-card img,
+.order-card .order-image-placeholder {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f6f2e9;
+}
+
+.order-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.order-card-info h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 19px;
+    color: #253d32;
+    margin: 0 0 6px;
+}
+
+.order-card-info p {
+    margin: 3px 0;
+    font-size: 13px;
+    color: #65765e;
+}
+
+.order-card-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    text-align: right;
+}
+
+.order-card-side strong {
+    font-size: 17px;
+    color: #253d32;
+}
+
+.order-card-link {
+    font-size: 13px;
+    font-weight: bold;
+    color: #83957e;
+}
+
+/* Order details */
+
+.order-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.order-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.order-info-list {
+    margin: 0;
+}
+
+.order-info-list dt {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #65765e;
+    margin-top: 14px;
+}
+
+.order-info-list dt:first-child {
+    margin-top: 0;
+}
+
+.order-info-list dd {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.order-info-list dd span {
+    display: block;
+    font-size: 13px;
+    color: #65765e;
+}
+
+/* Progress tracker */
+
+.order-tracker-panel {
+    margin-bottom: 25px;
+    padding: 22px 30px;
+}
+
+.order-tracker {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+.order-tracker::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: #e4e5dc;
+}
+
+.order-tracker li {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #65765e;
+}
+
+.order-tracker li.done {
+    color: #253d32;
+    font-weight: bold;
+}
+
+.order-tracker-dot {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #e4e5dc;
+    font-size: 14px;
+}
+
+.order-tracker li.done .order-tracker-dot {
+    background: #253d32;
+    border-color: #253d32;
+    color: #ffffff;
+}
+
+.order-cancelled-note {
+    margin: 0;
+    color: #6b6b6b;
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+    .order-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .order-card {
+        flex-wrap: wrap;
+    }
+
+    .order-card-side {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .order-tracker-panel {
+        padding: 18px 12px;
+    }
+}

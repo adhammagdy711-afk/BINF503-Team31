@@ -13,6 +13,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import Checkout from "./pages/Checkout";
+import MyOrders from "./pages/MyOrders";
+import MySales from "./pages/MySales";
+import OrderDetails from "./pages/OrderDetails";
 
 import "./App.css";
 
@@ -49,6 +52,32 @@ function App() {
                     element={
                         <ProtectedRoute>
                             <Checkout />
+                        </ProtectedRoute>
+                    }
+                />
+                                <Route
+                    path="/my-orders"
+                    element={
+                        <ProtectedRoute>
+                            <MyOrders />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/my-sales"
+                    element={
+                        <ProtectedRoute>
+                            <MySales />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/orders/:id"
+                    element={
+                        <ProtectedRoute>
+                            <OrderDetails />
                         </ProtectedRoute>
                     }
                 />

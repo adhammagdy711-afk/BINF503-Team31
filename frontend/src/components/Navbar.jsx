@@ -29,6 +29,9 @@ function Navbar() {
 
                 {token ? (
                     <>
+                    <Link to="/my-orders">My Orders</Link>
+                    <Link to="/my-sales">My Sales</Link>
+
                         <Link to="/profile">
                             My Profile
                         </Link>
