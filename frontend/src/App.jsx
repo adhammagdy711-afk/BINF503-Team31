@@ -12,6 +12,9 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
+import CreateReview from "./pages/CreateReview";
+import EditReview from "./pages/EditReview";
+import MyReviews from "./pages/MyReviews";
 
 import "./App.css";
 
@@ -40,6 +43,34 @@ function App() {
                     element={
                         <ProtectedRoute>
                             <Profile />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* UC4 — Reviews */}
+                <Route
+                    path="/reviews/create/:orderId"
+                    element={
+                        <ProtectedRoute>
+                            <CreateReview />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/reviews/edit/:reviewId"
+                    element={
+                        <ProtectedRoute>
+                            <EditReview />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/my-reviews"
+                    element={
+                        <ProtectedRoute>
+                            <MyReviews />
                         </ProtectedRoute>
                     }
                 />

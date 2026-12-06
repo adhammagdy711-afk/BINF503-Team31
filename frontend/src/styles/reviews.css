@@ -1,0 +1,433 @@
+/* =============================================================
+   UC4 — Review and Rating Management styles
+   All classes start with "review-" or "reviews-" so they never
+   clash with other use cases' CSS.
+   ============================================================= */
+
+.reviews-page,
+.review-list {
+    --review-green: #253d32;
+    --review-green-hover: #38664f;
+    --review-sage: #83957e;
+    --review-cream: #f6f2e9;
+    --review-white: #ffffff;
+    --review-text: #242824;
+    --review-muted: #65765e;
+    --review-border: #e4e5dc;
+    --review-gold: #d4a017;
+    --review-star-empty: #d9d6cc;
+}
+
+.reviews-page {
+    min-height: calc(100vh - 85px);
+    padding: 45px 6%;
+    background: var(--review-cream);
+    color: var(--review-text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.reviews-container {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.reviews-container.narrow {
+    max-width: 640px;
+}
+
+/* Headings */
+
+.reviews-header {
+    margin-bottom: 28px;
+}
+
+.reviews-page h1,
+.reviews-page h2,
+.review-list h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    color: var(--review-green);
+}
+
+.reviews-header h1,
+.review-panel h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    margin: 0 0 8px;
+}
+
+.reviews-header p {
+    margin: 0;
+    color: var(--review-muted);
+    line-height: 1.6;
+}
+
+.review-back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--review-green);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* White panels and cards */
+
+.review-panel,
+.review-card {
+    background: var(--review-white);
+    border: 1px solid var(--review-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(35, 69, 54, 0.06);
+}
+
+.review-panel {
+    padding: 32px;
+}
+
+.review-empty {
+    text-align: center;
+}
+
+.review-empty p {
+    color: var(--review-muted);
+    margin-bottom: 22px;
+}
+
+/* Stars */
+
+.review-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    line-height: 1;
+}
+
+.review-stars-small { font-size: 16px; }
+.review-stars-medium { font-size: 22px; }
+.review-stars-large { font-size: 36px; }
+
+/* Display-only star: grey star with a gold star on top, cut to a width */
+.review-star {
+    position: relative;
+    display: inline-block;
+}
+
+.review-star-empty {
+    color: var(--review-star-empty);
+}
+
+.review-star-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--review-gold);
+}
+
+/* Clickable stars */
+.review-star-button {
+    padding: 0 2px;
+    border: none;
+    background: none;
+    font-size: inherit;
+    line-height: 1;
+    color: var(--review-star-empty);
+    cursor: pointer;
+    transition: transform 0.1s ease, color 0.1s ease;
+}
+
+.review-star-button.active {
+    color: var(--review-gold);
+}
+
+.review-star-button:hover {
+    transform: scale(1.12);
+}
+
+.review-star-button:focus-visible {
+    outline: 2px solid var(--review-sage);
+    border-radius: 4px;
+}
+
+/* Review card */
+
+.review-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.review-card {
+    padding: 22px 24px;
+    margin-bottom: 16px;
+}
+
+.review-grid .review-card {
+    margin-bottom: 0;
+}
+
+.review-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.review-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--review-sage);
+    color: var(--review-white);
+    font-family: Georgia, serif;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.review-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 120px;
+}
+
+.review-card-meta span {
+    font-size: 13px;
+    color: var(--review-muted);
+}
+
+.review-card-product {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: var(--review-muted);
+}
+
+.review-card-comment {
+    margin: 14px 0 0;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.review-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* Review list (product / seller page) */
+
+.review-list {
+    margin-top: 40px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--review-text);
+}
+
+.review-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.review-list-header h2 {
+    font-size: 28px;
+    margin: 0;
+}
+
+.review-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.review-summary-number {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: var(--review-green);
+}
+
+.review-summary-count {
+    font-size: 14px;
+    color: var(--review-muted);
+}
+
+/* Item preview on the create page */
+
+.review-item-preview {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    margin: 18px 0 8px;
+    border-radius: 12px;
+    background: var(--review-cream);
+}
+
+.review-item-preview img,
+.review-item-placeholder {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.review-item-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--review-white);
+    font-size: 28px;
+}
+
+.review-item-preview p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--review-muted);
+}
+
+/* Form */
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.review-form label {
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--review-green);
+    margin-top: 10px;
+}
+
+.review-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--review-border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    resize: vertical;
+    background: var(--review-white);
+    color: var(--review-text);
+}
+
+.review-form textarea:focus {
+    outline: none;
+    border-color: var(--review-sage);
+    box-shadow: 0 0 0 3px rgba(131, 149, 126, 0.25);
+}
+
+.review-counter {
+    align-self: flex-end;
+    font-size: 12px;
+    color: var(--review-muted);
+}
+
+.review-form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+
+.review-button {
+    display: inline-block;
+    padding: 12px 24px;
+    margin-top: 10px;
+    border: 1px solid var(--review-green);
+    border-radius: 8px;
+    background: var(--review-green);
+    color: var(--review-white);
+    font-family: inherit;
+    font-size: 15px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.review-button:hover {
+    background: var(--review-green-hover);
+}
+
+.review-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.review-button.secondary {
+    background: transparent;
+    color: var(--review-green);
+}
+
+.review-button.secondary:hover {
+    background: rgba(37, 61, 50, 0.06);
+}
+
+.review-button.danger {
+    background: transparent;
+    border-color: #b3412f;
+    color: #b3412f;
+}
+
+.review-button.danger:hover {
+    background: rgba(179, 65, 47, 0.07);
+}
+
+.review-card-actions .review-button {
+    margin-top: 0;
+    padding: 8px 18px;
+    font-size: 14px;
+}
+
+/* Messages */
+
+.review-muted {
+    color: var(--review-muted);
+}
+
+.review-error,
+.review-success {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.review-error {
+    background: #fbeae6;
+    color: #8f2f20;
+}
+
+.review-success {
+    background: #e7efe4;
+    color: var(--review-green);
+}
+
+/* Phones */
+
+@media (max-width: 600px) {
+    .reviews-page {
+        padding: 28px 5%;
+    }
+
+    .review-panel {
+        padding: 22px;
+    }
+
+    .review-card {
+        padding: 18px;
+    }
+
+    .review-form-actions .review-button {
+        flex: 1;
+    }
+}

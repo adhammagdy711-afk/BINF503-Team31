@@ -29,6 +29,10 @@ function Navbar() {
 
                 {token ? (
                     <>
+                        <Link to="/my-reviews">
+                            My Reviews
+                        </Link>
+
                         <Link to="/profile">
                             My Profile
                         </Link>
