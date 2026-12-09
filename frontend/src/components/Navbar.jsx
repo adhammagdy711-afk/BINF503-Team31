@@ -7,7 +7,8 @@ import {
 
 function Navbar() {
     const navigate = useNavigate();
-    const location = useLocation();
+
+    useLocation();
 
     const token = localStorage.getItem("token");
 
@@ -27,8 +28,20 @@ function Navbar() {
 
                 <Link to="/">Home</Link>
 
+                <Link to="/products">
+                    Browse Listings
+                </Link>
+
                 {token ? (
                     <>
+                        <Link to="/products/create">
+                            Sell an Item
+                        </Link>
+
+                        <Link to="/my-listings">
+                            My Listings
+                        </Link>
+
                         <Link to="/my-orders">
                             My Orders
                         </Link>
@@ -46,6 +59,7 @@ function Navbar() {
                         </Link>
 
                         <button
+                            type="button"
                             className="logout-button"
                             onClick={handleLogout}
                         >
@@ -54,7 +68,9 @@ function Navbar() {
                     </>
                 ) : (
                     <>
-                        <Link to="/login">Login</Link>
+                        <Link to="/login">
+                            Login
+                        </Link>
 
                         <Link
                             to="/register"
@@ -66,7 +82,6 @@ function Navbar() {
                 )}
 
             </div>
-
         </nav>
     );
 }
