@@ -12,10 +12,15 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
+
 import Checkout from "./pages/Checkout";
 import MyOrders from "./pages/MyOrders";
 import MySales from "./pages/MySales";
 import OrderDetails from "./pages/OrderDetails";
+
+import CreateReview from "./pages/CreateReview";
+import EditReview from "./pages/EditReview";
+import MyReviews from "./pages/MyReviews";
 
 import "./App.css";
 
@@ -26,6 +31,8 @@ function App() {
             <Navbar />
 
             <Routes>
+
+                {/* UC1 - Authentication */}
 
                 <Route path="/" element={<Home />} />
 
@@ -47,6 +54,9 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
+
+                {/* UC3 - Orders */}
+
                 <Route
                     path="/checkout/:productId"
                     element={
@@ -55,7 +65,8 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
-                                <Route
+
+                <Route
                     path="/my-orders"
                     element={
                         <ProtectedRoute>
@@ -81,6 +92,36 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
+
+                {/* UC4 - Reviews */}
+
+                <Route
+                    path="/reviews/create/:orderId"
+                    element={
+                        <ProtectedRoute>
+                            <CreateReview />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/reviews/edit/:reviewId"
+                    element={
+                        <ProtectedRoute>
+                            <EditReview />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/my-reviews"
+                    element={
+                        <ProtectedRoute>
+                            <MyReviews />
+                        </ProtectedRoute>
+                    }
+                />
+
             </Routes>
 
         </BrowserRouter>

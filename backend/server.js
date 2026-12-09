@@ -1,10 +1,12 @@
+
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
 const connectDB = require("./db");
 const authRoutes = require("./routes/authRoutes");
-const orderRoutes = require("./routes/orderRoutes"); 
+const orderRoutes = require("./routes/orderRoutes");
+const reviewRoutes = require("./routes/reviewRoutes");
 
 const app = express();
 
@@ -20,7 +22,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-app.use("/api/orders", orderRoutes);    
+app.use("/api/orders", orderRoutes);
+app.use("/api/reviews", reviewRoutes);
 
 const PORT = process.env.PORT || 3000;
 
