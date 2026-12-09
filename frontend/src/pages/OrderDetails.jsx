@@ -17,8 +17,7 @@ const formatDate = (date) =>
     });
 
 // Where UC4's "leave a review" page lives (agree this path with UC4)
-const reviewPath = (orderId) => `/reviews/new/${orderId}`;
-
+const reviewPath = (orderId) => `/reviews/create/${orderId}`;
 const STEPS = ["Pending", "Confirmed", "Completed"];
 
 function OrderDetails() {
